@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FunkinMods</title>
+  <meta name="description" content="Browse Friday Night Funkin' mods from GameBanana.">
+  <meta name="theme-color" content="#1b0e2b">
+  <link rel="icon" href="https://raw.githubusercontent.com/FunkinCrew/funkin.assets/main/preload/images/icons/icon-bf.png">
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://gamebanana.com" crossorigin>
+  <link rel="preconnect" href="https://images.gamebanana.com">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button id="music-toggle" class="music-toggle" type="button" aria-pressed="true" aria-label="Toggle music">
+    <svg class="icon icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-3v12M9 18a3 3 0 11-6 0 3 3 0 016 0zm11-3a3 3 0 11-6 0 3 3 0 016 0z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    <svg class="icon icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-3v12M9 18a3 3 0 11-6 0 3 3 0 016 0zm11-3a3 3 0 11-6 0 3 3 0 016 0zM3 3l18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+  </button>
+
+  <header id="title" class="title">
+    <div class="title-bg" aria-hidden="true"></div>
+    <div class="title-inner">
+      <div class="title-logo">
+        <canvas id="logo" class="sprite" role="img" aria-label="Friday Night Funkin' logo"></canvas>
+        <p class="tagline">Friday Night Funkin' mods, straight from GameBanana</p>
+      </div>
+      <canvas id="gf" class="sprite sprite-gf" role="img" aria-label="Girlfriend dancing"></canvas>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Mod feeds">
+    <div id="tabs" class="tabs"></div>
+    <form id="search" class="search" role="search">
+      <input id="search-input" type="search" placeholder="Search mods..." aria-label="Search mods" autocomplete="off" enterkeyhint="search">
+      <button type="submit" aria-label="Search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 015.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1110 3zm0 2a5 5 0 100 10 5 5 0 000-10z"/></svg>
+      </button>
+    </form>
+  </nav>
+
+  <main class="feed">
+    <h2 id="feed-heading" class="feed-heading"></h2>
+    <div id="grid" class="grid"></div>
+    <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="footer">
+    <p>Mod data from <a href="https://gamebanana.com/games/8694" target="_blank" rel="noopener noreferrer">GameBanana</a>. Art, fonts and sounds are loaded from the official <a href="https://github.com/FunkinCrew/funkin.assets" target="_blank" rel="noopener noreferrer">funkin.assets</a> repository and belong to The Funkin' Crew Inc.</p>
+    <p>Fan-made site, not affiliated with The Funkin' Crew or GameBanana. Arrow keys to browse, Enter to open, / to search.</p>
+  </footer>
+
+  <dialog id="modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
