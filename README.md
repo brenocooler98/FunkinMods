@@ -6,6 +6,7 @@ A Friday Night Funkin' mod browser powered by the [GameBanana API](https://gameb
 
 - Top, New, Updated and Ripe feeds with infinite scroll
 - Search across GameBanana mods
+- Installable app (PWA) with offline cache and home screen shortcuts
 - Update screen listing what changed since the last visit, plus a reload prompt when a new version goes live
 - Mod tags and categories on every card, with a tag bar to filter the loaded mods
 - Mod pages with screenshots, downloads, mirrors, videos, description and credits
@@ -21,7 +22,7 @@ No game assets are stored in this repository. Images, fonts, music and sounds ar
 
 ## Releasing an update
 
-Add a new entry at the top of `changelog.json` with a higher `version`. Returning visitors see the update screen on their next visit, and open tabs get a reload prompt within a few minutes.
+Add a new entry at the top of `changelog.json` with a higher `version`, and set the same version in `sw.js` so installed apps refresh their cached files. Returning visitors see the update screen on their next visit, and open tabs get a reload prompt within a few minutes.
 
 ## Running locally
 
@@ -46,6 +47,10 @@ js/alphabet.js   Alphabet bold text renderer
 js/audio.js      Web Audio music and sound effects
 js/assets.js     funkin.assets paths and loaders
 js/updates.js    update screen and version checks
+js/install.js    service worker registration and install button
+sw.js            offline cache
+manifest.webmanifest
+icons/
 js/sanitize.js   HTML sanitizer for mod descriptions
 js/dom.js        DOM and formatting helpers
 ```

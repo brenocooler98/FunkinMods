@@ -6,13 +6,24 @@
   <title>FunkinMods</title>
   <meta name="description" content="Browse Friday Night Funkin' mods from GameBanana.">
   <meta name="theme-color" content="#1b0e2b">
-  <link rel="icon" href="https://raw.githubusercontent.com/FunkinCrew/funkin.assets/main/preload/images/icons/icon-bf.png">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FunkinMods">
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
   <link rel="preconnect" href="https://gamebanana.com" crossorigin>
   <link rel="preconnect" href="https://images.gamebanana.com">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <button id="install-button" class="install-button" type="button" hidden aria-label="Install app" title="Install app">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3V3zM5 18h14v2H5z"/></svg>
+    <span>Install</span>
+  </button>
+  <div id="install-hint" class="install-hint" role="status" hidden>To install on iPhone or iPad, tap Share, then Add to Home Screen.</div>
   <button id="music-toggle" class="music-toggle" type="button" aria-pressed="true" aria-label="Toggle music">
     <svg class="icon icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-3v12M9 18a3 3 0 11-6 0 3 3 0 016 0zm11-3a3 3 0 11-6 0 3 3 0 016 0z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
     <svg class="icon icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-3v12M9 18a3 3 0 11-6 0 3 3 0 016 0zm11-3a3 3 0 11-6 0 3 3 0 016 0zM3 3l18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>

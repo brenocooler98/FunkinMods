@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.4.0",
+    "date": "2026-12-18",
+    "title": "Installable app",
+    "changes": [
+      "FunkinMods can now be installed as an app on phones and computers",
+      "Works offline with mods, images and assets you already opened",
+      "Shortcuts for Top, New and Updated from the app icon"
+    ]
+  },
+  {
     "version": "1.3.0",
     "date": "2026-12-18",
     "title": "New font",

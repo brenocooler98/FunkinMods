@@ -6,6 +6,7 @@ import { fetchFeed, fetchTop, searchMods, fetchMod, PER_PAGE } from "./api.js";
 import { createCard, createSkeletons, renderModDetail, renderError, alphabet, tagChip } from "./ui.js";
 import { el } from "./dom.js";
 import { initUpdates, updateScreenOpen } from "./updates.js";
+import { initInstall } from "./install.js";
 
 const TABS = [
   { id: "top", label: "Top" },
@@ -175,7 +176,7 @@ async function loadPage() {
     if (token !== state.token) return;
     skeletons.forEach((node) => node.remove());
     state.complete = true;
-    grid.append(renderError(error.message || "Could not reach GameBanana.", () => {
+    grid.append(renderError(navigator.onLine === false ? "You are offline. Feeds you already opened still work." : "Could not reach GameBanana. Try again in a moment.", () => {
       grid.querySelector(".error-box")?.remove();
       state.complete = false;
       loadPage();
@@ -406,6 +407,7 @@ async function init() {
   audio.loadMeta();
   setupTitle();
   initUpdates();
+  initInstall(document.getElementById("install-button"), document.getElementById("install-hint"));
   window.addEventListener("hashchange", route);
   route();
   requestAnimationFrame(frame);
