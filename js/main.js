@@ -5,6 +5,7 @@ import { audio } from "./audio.js";
 import { fetchFeed, fetchTop, searchMods, fetchMod, PER_PAGE } from "./api.js";
 import { createCard, createSkeletons, renderModDetail, renderError, alphabet, tagChip } from "./ui.js";
 import { el } from "./dom.js";
+import { initUpdates, updateScreenOpen } from "./updates.js";
 
 const TABS = [
   { id: "top", label: "Top" },
@@ -372,7 +373,7 @@ function columns() {
 }
 
 document.addEventListener("keydown", (event) => {
-  if (modal.open) return;
+  if (modal.open || updateScreenOpen()) return;
   const target = event.target;
   if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
     if (event.key === "Escape") target.blur();
@@ -404,6 +405,7 @@ async function init() {
   loadFont("VCR", "vcr.ttf").then(() => document.documentElement.classList.add("fonts-ready")).catch(() => {});
   audio.loadMeta();
   setupTitle();
+  initUpdates();
   window.addEventListener("hashchange", route);
   route();
   requestAnimationFrame(frame);

@@ -1,0 +1,32 @@
+[
+  {
+    "version": "1.2.0",
+    "date": "2026-12-18",
+    "title": "Update screen",
+    "changes": [
+      "New update screen that shows what changed every time the site updates",
+      "The site now checks for new versions while it is open"
+    ]
+  },
+  {
+    "version": "1.1.0",
+    "date": "2026-12-18",
+    "title": "Mod tags",
+    "changes": [
+      "Categories and GameBanana tags on every mod card",
+      "Tag bar to filter loaded mods by tag",
+      "Clickable tags on mod pages"
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-12-18",
+    "title": "First release",
+    "changes": [
+      "Top, New, Updated and Ripe feeds from GameBanana",
+      "Mod search and mod pages with downloads, screenshots, videos and credits",
+      "Animated title screen with official Friday Night Funkin' assets",
+      "Menu music, menu sounds and keyboard navigation"
+    ]
+  }
+]

@@ -6,6 +6,7 @@ A Friday Night Funkin' mod browser powered by the [GameBanana API](https://gameb
 
 - Top, New, Updated and Ripe feeds with infinite scroll
 - Search across GameBanana mods
+- Update screen listing what changed since the last visit, plus a reload prompt when a new version goes live
 - Mod tags and categories on every card, with a tag bar to filter the loaded mods
 - Mod pages with screenshots, downloads, mirrors, videos, description and credits
 - Animated title screen (logo bump and Girlfriend dance synced to Freaky Menu's BPM)
@@ -17,6 +18,10 @@ A Friday Night Funkin' mod browser powered by the [GameBanana API](https://gameb
 ## Assets
 
 No game assets are stored in this repository. Images, fonts, music and sounds are loaded at runtime from the official [FunkinCrew/funkin.assets](https://github.com/FunkinCrew/funkin.assets) repository. All Friday Night Funkin' content belongs to The Funkin' Crew Inc.
+
+## Releasing an update
+
+Add a new entry at the top of `changelog.json` with a higher `version`. Returning visitors see the update screen on their next visit, and open tabs get a reload prompt within a few minutes.
 
 ## Running locally
 
@@ -40,6 +45,7 @@ js/sparrow.js    Sparrow atlas parser and animated sprites
 js/alphabet.js   Alphabet bold text renderer
 js/audio.js      Web Audio music and sound effects
 js/assets.js     funkin.assets paths and loaders
+js/updates.js    update screen and version checks
 js/sanitize.js   HTML sanitizer for mod descriptions
 js/dom.js        DOM and formatting helpers
 ```
