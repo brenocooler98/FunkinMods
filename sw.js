@@ -1,4 +1,4 @@
-const VERSION = "1.4.0";
+const VERSION = "1.5.0";
 const SHELL_CACHE = `funkinmods-shell-${VERSION}`;
 const ASSET_CACHE = "funkinmods-assets-v1";
 const IMAGE_CACHE = "funkinmods-images-v1";

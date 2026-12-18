@@ -696,17 +696,63 @@ canvas.alphabet {
 }
 
 .modal[open] .modal-panel {
-  animation: slide 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  animation: sheet-up 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes slide {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
+.modal[open]::backdrop {
+  animation: backdrop-in 0.35s ease-out;
+}
+
+.modal.is-closing .modal-panel {
+  animation: sheet-down 0.32s cubic-bezier(0.55, 0, 0.85, 0.35) forwards;
+}
+
+.modal.is-closing::backdrop {
+  animation: backdrop-out 0.32s ease-in forwards;
+}
+
+.modal.is-closing {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@keyframes sheet-up {
+  0% {
+    opacity: 0.4;
+    transform: translateY(100vh);
   }
-  to {
+  70% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+  100% {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes sheet-down {
+  0% {
+    transform: translateY(0);
+  }
+  18% {
+    transform: translateY(-14px);
+  }
+  100% {
+    opacity: 0.6;
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
   }
 }
 

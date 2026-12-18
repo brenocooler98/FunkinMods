@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.5.0",
+    "date": "2026-12-18",
+    "title": "Smoother mod pages",
+    "changes": [
+      "Mod pages now slide up when they open and slide down when they close"
+    ]
+  },
+  {
     "version": "1.4.0",
     "date": "2026-12-18",
     "title": "Installable app",

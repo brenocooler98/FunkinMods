@@ -276,6 +276,7 @@ function openMod(mod) {
 async function showMod(id) {
   const token = ++modalToken;
   modalBody.replaceChildren(el("div", { class: "modal-loading" }, [alphabet("Loading", 0.6)]));
+  finishClose?.();
   if (!modal.open) {
     modal.showModal();
     document.body.classList.add("modal-open");
@@ -295,12 +296,27 @@ async function showMod(id) {
   }
 }
 
+let finishClose = null;
+
 function closeModal(fromRoute = false) {
-  if (!modal.open) return;
+  if (!modal.open || finishClose) return;
   modalToken++;
-  modal.close();
-  document.body.classList.remove("modal-open");
   document.title = "FunkinMods";
+  modal.classList.add("is-closing");
+  let timer = 0;
+  const onEnd = (event) => {
+    if (event.target.classList?.contains("modal-panel")) finishClose?.();
+  };
+  finishClose = () => {
+    clearTimeout(timer);
+    modal.removeEventListener("animationend", onEnd);
+    modal.classList.remove("is-closing");
+    modal.close();
+    document.body.classList.remove("modal-open");
+    finishClose = null;
+  };
+  modal.addEventListener("animationend", onEnd);
+  timer = setTimeout(() => finishClose?.(), 500);
   if (!fromRoute) {
     audio.play("cancelMenu");
     location.hash = returnHash;
