@@ -16,6 +16,10 @@ A Friday Night Funkin' mod browser powered by the [GameBanana API](https://gameb
 - Keyboard navigation: arrows to browse, Enter to open, Esc to close, `/` to search
 - Shareable links: `#mod/<id>`, `#search/<query>`, `#new`, `#updated`
 
+## Launcher
+
+The `launcher` folder has a standalone HaxeFlixel app for Windows, macOS, Linux, Android and iOS that installs V-Slice mods from GameBanana straight into your game and starts it. See [launcher/README.md](launcher/README.md).
+
 ## Assets
 
 No game assets are stored in this repository. Images, fonts, music and sounds are loaded at runtime from the official [FunkinCrew/funkin.assets](https://github.com/FunkinCrew/funkin.assets) repository. The UI font is `FunkinOptions`, the Quick Panel font from the `preview/public-playtest` branch. All Friday Night Funkin' content belongs to The Funkin' Crew Inc.
