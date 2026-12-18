@@ -3,7 +3,7 @@ import { SparrowAtlas, AnimatedSprite } from "./sparrow.js";
 import { AlphabetText, updateAlphabets } from "./alphabet.js";
 import { audio } from "./audio.js";
 import { fetchFeed, fetchTop, searchMods, fetchMod, PER_PAGE } from "./api.js";
-import { createCard, createSkeletons, renderModDetail, renderError, alphabet } from "./ui.js";
+import { createCard, createSkeletons, renderModDetail, renderError, alphabet, tagChip } from "./ui.js";
 import { el } from "./dom.js";
 
 const TABS = [
@@ -25,6 +25,9 @@ const modalClose = document.getElementById("modal-close");
 const musicToggle = document.getElementById("music-toggle");
 const heading = document.getElementById("feed-heading");
 const titleSection = document.getElementById("title");
+const tagBar = document.getElementById("tag-bar");
+const MAX_TAGS = 14;
+const MAX_AUTO_PAGES = 5;
 
 const state = {
   mode: "top",
@@ -34,7 +37,10 @@ const state = {
   complete: false,
   seen: new Set(),
   token: 0,
-  count: 0
+  count: 0,
+  tag: null,
+  tagCounts: new Map(),
+  autoPages: 0
 };
 
 const sprites = [];
@@ -152,7 +158,8 @@ async function loadPage() {
     const fresh = result.items.filter((item) => !state.seen.has(item.id));
     for (const item of fresh) {
       state.seen.add(item.id);
-      grid.append(createCard(item, state.count++, openMod));
+      for (const tag of item.allTags) state.tagCounts.set(tag, (state.tagCounts.get(tag) ?? 0) + 1);
+      grid.append(createCard(item, state.count++, openMod, selectTag));
     }
     state.page = nextPage;
     const exhausted = result.complete || result.items.length < PER_PAGE || state.mode === "top" || fresh.length === 0;
@@ -160,9 +167,9 @@ async function loadPage() {
     if (state.count === 0) {
       grid.append(el("div", { class: "empty" }, [alphabet("No mods found", 0.6)]));
       setStatus("No mods found.");
-    } else {
-      setStatus(exhausted ? `${state.count} mods loaded.` : `${state.count} mods loaded. Scroll for more.`);
     }
+    renderTagBar();
+    applyFilter();
   } catch (error) {
     if (token !== state.token) return;
     skeletons.forEach((node) => node.remove());
@@ -175,7 +182,7 @@ async function loadPage() {
     setStatus("Failed to load mods.");
   } finally {
     if (token === state.token) state.loading = false;
-    if (token === state.token && !state.complete && sentinelVisible) loadPage();
+    if (token === state.token && !state.complete && sentinelVisible && (!state.tag || state.autoPages++ < MAX_AUTO_PAGES)) loadPage();
   }
 }
 
@@ -187,12 +194,67 @@ function resetFeed(mode, query = "") {
   state.loading = false;
   state.seen.clear();
   state.count = 0;
+  state.tag = null;
+  state.tagCounts.clear();
+  state.autoPages = 0;
+  tagBar.replaceChildren();
+  tagBar.hidden = true;
   state.token++;
   grid.replaceChildren();
   updateTabs();
   setHeading(headingFor());
   searchInput.value = mode === "search" ? query : "";
   loadPage();
+}
+
+function cardTags(card) {
+  return card.dataset.tags ? card.dataset.tags.split("\u001f") : [];
+}
+
+function applyFilter() {
+  const cards = grid.querySelectorAll(".card:not(.skeleton)");
+  let visible = 0;
+  for (const card of cards) {
+    const show = !state.tag || cardTags(card).includes(state.tag);
+    card.hidden = !show;
+    if (show) visible++;
+  }
+  grid.querySelector(".filter-empty")?.remove();
+  if (state.tag && visible === 0 && state.count > 0) {
+    grid.append(el("div", { class: "empty filter-empty" }, [alphabet("No matches yet", 0.5), el("p", { text: state.complete ? "No loaded mod has this tag." : "Scroll to load more mods." })]));
+  }
+  if (state.count === 0) return;
+  const more = state.complete ? "" : " Scroll for more.";
+  setStatus(state.tag ? `${visible} of ${state.count} loaded mods tagged "${state.tag}".${more}` : `${state.count} mods loaded.${more}`);
+}
+
+function renderTagBar() {
+  const top = [...state.tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, MAX_TAGS).map(([tag]) => tag);
+  if (state.tag && !top.includes(state.tag)) top.unshift(state.tag);
+  if (!top.length) {
+    tagBar.hidden = true;
+    return;
+  }
+  const all = el("button", { class: `chip chip-tag chip-all${state.tag ? "" : " is-active"}`, type: "button", text: "All" });
+  all.addEventListener("click", () => {
+    audio.play("cancelMenu");
+    selectTag(null);
+  });
+  tagBar.replaceChildren(all, ...top.map((tag) => {
+    const chip = tagChip(tag, selectTag, tag === state.tag);
+    chip.append(el("small", { text: ` ${state.tagCounts.get(tag) ?? 0}` }));
+    return chip;
+  }));
+  tagBar.hidden = false;
+}
+
+function selectTag(tag) {
+  state.tag = tag === state.tag ? null : tag;
+  state.autoPages = 0;
+  renderTagBar();
+  applyFilter();
+  tagBar.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (state.tag && sentinelVisible && !state.complete) loadPage();
 }
 
 let sentinelVisible = false;
@@ -220,7 +282,10 @@ async function showMod(id) {
   try {
     const mod = await fetchMod(id);
     if (token !== modalToken) return;
-    modalBody.replaceChildren(renderModDetail(mod));
+    modalBody.replaceChildren(renderModDetail(mod, (tag) => {
+      location.hash = returnHash;
+      selectTag(tag);
+    }));
     document.title = `${mod.name} | FunkinMods`;
   } catch (error) {
     if (token !== modalToken) return;
@@ -320,7 +385,7 @@ document.addEventListener("keydown", (event) => {
   }
   const moves = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns(), ArrowDown: columns() };
   if (!(event.key in moves)) return;
-  const cards = [...grid.querySelectorAll(".card:not(.skeleton)")];
+  const cards = [...grid.querySelectorAll(".card:not(.skeleton):not([hidden])")];
   if (!cards.length) return;
   event.preventDefault();
   const current = cards.indexOf(document.activeElement);

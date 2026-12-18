@@ -19,7 +19,13 @@ function previewImage(media, size = "530") {
   return `${image._sBaseUrl}/${file}`;
 }
 
+function tagList(record) {
+  return (record._aTags ?? []).map((tag) => (typeof tag === "string" ? tag : `${tag._sTitle}: ${tag._sValue}`)).filter(Boolean);
+}
+
 export function normalizeRecord(record) {
+  const tags = tagList(record);
+  const category = record._aSubCategory?._sName || record._aRootCategory?._sName || record._aCategory?._sName || "";
   return {
     id: record._idRow,
     model: record._sModelName,
@@ -40,7 +46,8 @@ export function normalizeRecord(record) {
     rated: Boolean(record._bHasContentRatings),
     updated: record._tsDateUpdated || record._tsDateModified || record._tsDateAdded || 0,
     added: record._tsDateAdded || 0,
-    tags: (record._aTags ?? []).map((tag) => (typeof tag === "string" ? tag : `${tag._sTitle}: ${tag._sValue}`))
+    tags,
+    allTags: [...new Set([category, ...tags].filter(Boolean))]
   };
 }
 

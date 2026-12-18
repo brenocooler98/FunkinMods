@@ -6,6 +6,7 @@ A Friday Night Funkin' mod browser powered by the [GameBanana API](https://gameb
 
 - Top, New, Updated and Ripe feeds with infinite scroll
 - Search across GameBanana mods
+- Mod tags and categories on every card, with a tag bar to filter the loaded mods
 - Mod pages with screenshots, downloads, mirrors, videos, description and credits
 - Animated title screen (logo bump and Girlfriend dance synced to Freaky Menu's BPM)
 - Alphabet bold font rendered from the original Sparrow atlas
@@ -26,10 +27,6 @@ python3 -m http.server 8080
 ```
 
 Then open http://localhost:8080.
-
-## Deploying
-
-The `Deploy to GitHub Pages` workflow publishes the site on every push to `main`. If it fails on the first run, set **Settings → Pages → Source** to **GitHub Actions**.
 
 ## Structure
 

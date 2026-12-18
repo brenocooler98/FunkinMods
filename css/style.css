@@ -466,6 +466,47 @@ canvas.alphabet {
   white-space: nowrap;
 }
 
+.chip-tag {
+  border: 0;
+  font-family: inherit;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.chip-tag:hover {
+  background: rgba(194, 75, 153, 0.45);
+}
+
+.chip-tag.is-active {
+  background: var(--purple);
+  color: #fff;
+  box-shadow: 0 0 0 2px #000;
+}
+
+.chip-tag small {
+  opacity: 0.7;
+  font-size: 0.9em;
+}
+
+.tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -6px 0 18px;
+  scroll-margin-top: 90px;
+}
+
+.tag-bar[hidden],
+.card[hidden] {
+  display: none;
+}
+
+.tag-bar .chip {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
 .chip-period {
   background: var(--yellow);
   color: #000;
@@ -984,6 +1025,22 @@ canvas.alphabet {
 
   .chip {
     font-size: 10px;
+  }
+
+  .card .chips .chip-tag:nth-of-type(n + 3) {
+    display: none;
+  }
+
+  .tag-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .tag-bar .chip {
+    flex: none;
+    font-size: 12px;
   }
 
   .modal-panel {

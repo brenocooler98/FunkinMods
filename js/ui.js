@@ -51,12 +51,12 @@ function thumbnail(src, alt, rated) {
   return wrap;
 }
 
-export function createCard(mod, index, onOpen) {
+export function createCard(mod, index, onOpen, onTag) {
   const accent = ACCENTS[index % ACCENTS.length];
   const chips = [];
   if (mod.period) chips.push(el("span", { class: "chip chip-period", text: PERIODS[mod.period] ?? mod.period }));
-  if (mod.subCategory || mod.category) chips.push(el("span", { class: "chip", text: mod.subCategory || mod.category }));
   if (mod.version) chips.push(el("span", { class: "chip chip-version", text: mod.version }));
+  for (const tag of mod.allTags.slice(0, 4)) chips.push(tagChip(tag, onTag));
 
   const card = el("article", {
     class: "card",
@@ -64,7 +64,7 @@ export function createCard(mod, index, onOpen) {
     role: "button",
     "aria-label": `${mod.name} by ${mod.submitter}`,
     style: `--accent:${accent}; --delay:${(index % 15) * 35}ms`,
-    dataset: { id: mod.id }
+    dataset: { id: mod.id, tags: mod.allTags.join("\u001f") }
   }, [
     thumbnail(mod.thumb, mod.name, mod.rated),
     el("div", { class: "card-body" }, [
@@ -98,6 +98,17 @@ export function createCard(mod, index, onOpen) {
   card.addEventListener("focus", () => card.classList.add("is-focused"));
   card.addEventListener("blur", () => card.classList.remove("is-focused"));
   return card;
+}
+
+export function tagChip(tag, onTag, active = false) {
+  const chip = el("button", { class: `chip chip-tag${active ? " is-active" : ""}`, type: "button", title: `Filter by ${tag}`, text: tag });
+  chip.addEventListener("click", (event) => {
+    event.stopPropagation();
+    audio.play("scrollMenu");
+    onTag?.(tag);
+  });
+  chip.addEventListener("keydown", (event) => event.stopPropagation());
+  return chip;
 }
 
 export function createSkeletons(count) {
@@ -210,7 +221,8 @@ function embedsList(mod) {
   ));
 }
 
-export function renderModDetail(mod) {
+export function renderModDetail(mod, onTag) {
+  const detailTags = [...new Set([mod.category, ...mod.tags].filter(Boolean))];
   const text = el("div", { class: "mod-text" });
   text.append(sanitizeHtml(mod.text));
   return el("div", { class: "detail" }, [
@@ -237,7 +249,7 @@ export function renderModDetail(mod) {
     section("Videos", embedsList(mod)),
     section("About", mod.text ? text : null),
     section("Credits", creditsList(mod)),
-    mod.tags.length ? el("div", { class: "chips detail-tags" }, mod.tags.map((t) => el("span", { class: "chip", text: t }))) : null,
+    detailTags.length ? section("Tags", el("div", { class: "chips detail-tags" }, detailTags.map((t) => tagChip(t, onTag)))) : null,
     el("a", { class: "gb-link", href: mod.url, target: "_blank", rel: "noopener noreferrer" }, [icon("link"), "View on GameBanana"])
   ]);
 }
