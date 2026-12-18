@@ -1,4 +1,5 @@
 export const ASSET_BASE = "https://raw.githubusercontent.com/FunkinCrew/funkin.assets/main/";
+export const PLAYTEST_BASE = "https://raw.githubusercontent.com/FunkinCrew/funkin.assets/preview/public-playtest/";
 
 export const Paths = {
   image: (key) => `${ASSET_BASE}preload/images/${key}.png`,
@@ -6,7 +7,8 @@ export const Paths = {
   sound: (key) => `${ASSET_BASE}preload/sounds/${key}.mp3`,
   music: (key) => `${ASSET_BASE}preload/music/${key}/${key}.mp3`,
   musicMeta: (key) => `${ASSET_BASE}preload/music/${key}/${key}-metadata.json`,
-  font: (file) => `${ASSET_BASE}fonts/${file}`
+  font: (file) => `${ASSET_BASE}fonts/${file}`,
+  uiFont: (file) => `${PLAYTEST_BASE}ui/fonts/${file}`
 };
 
 const imageCache = new Map();
@@ -37,9 +39,9 @@ export async function loadJson(url) {
   return res.json();
 }
 
-export async function loadFont(family, file) {
-  const res = await fetch(Paths.font(file));
-  if (!res.ok) throw new Error(`Failed to load font ${file}`);
+export async function loadFont(family, url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to load font ${url}`);
   const face = new FontFace(family, await res.arrayBuffer());
   await face.load();
   document.fonts.add(face);

@@ -118,7 +118,7 @@ export class AlphabetText {
       const baseX = (glyph.x + this.pad) * s;
       if (!glyph.frames) {
         ctx.save();
-        ctx.font = `${64 * s}px VCR, monospace`;
+        ctx.font = `${64 * s}px FunkinOptions, sans-serif`;
         ctx.textBaseline = "bottom";
         ctx.lineWidth = 8 * s;
         ctx.strokeStyle = "#000";

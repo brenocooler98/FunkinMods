@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.3.0",
+    "date": "2026-12-18",
+    "title": "New font",
+    "changes": [
+      "Switched the site font from VCR to FunkinOptions, the Quick Panel font from the public playtest"
+    ]
+  },
+  {
     "version": "1.2.0",
     "date": "2026-12-18",
     "title": "Update screen",

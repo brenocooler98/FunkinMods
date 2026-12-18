@@ -1,4 +1,4 @@
-import { applyBackgrounds, loadFont } from "./assets.js";
+import { applyBackgrounds, loadFont, Paths } from "./assets.js";
 import { SparrowAtlas, AnimatedSprite } from "./sparrow.js";
 import { AlphabetText, updateAlphabets } from "./alphabet.js";
 import { audio } from "./audio.js";
@@ -402,7 +402,7 @@ async function init() {
   applyBackgrounds();
   updateMusicToggle();
   buildTabs();
-  loadFont("VCR", "vcr.ttf").then(() => document.documentElement.classList.add("fonts-ready")).catch(() => {});
+  loadFont("FunkinOptions", Paths.uiFont("FunkinOptions.otf")).then(() => document.documentElement.classList.add("fonts-ready")).catch(() => {});
   audio.loadMeta();
   setupTitle();
   initUpdates();

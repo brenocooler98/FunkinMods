@@ -17,7 +17,7 @@ A Friday Night Funkin' mod browser powered by the [GameBanana API](https://gameb
 
 ## Assets
 
-No game assets are stored in this repository. Images, fonts, music and sounds are loaded at runtime from the official [FunkinCrew/funkin.assets](https://github.com/FunkinCrew/funkin.assets) repository. All Friday Night Funkin' content belongs to The Funkin' Crew Inc.
+No game assets are stored in this repository. Images, fonts, music and sounds are loaded at runtime from the official [FunkinCrew/funkin.assets](https://github.com/FunkinCrew/funkin.assets) repository. The UI font is `FunkinOptions`, the Quick Panel font from the `preview/public-playtest` branch. All Friday Night Funkin' content belongs to The Funkin' Crew Inc.
 
 ## Releasing an update
 
